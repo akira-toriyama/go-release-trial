@@ -18,6 +18,6 @@ func main() {
 		fmt.Printf("go-release-trial %s (%s, %s)\n", version.Version, commit, version.Date)
 		return
 	}
-	fmt.Fprintln(os.Stderr, "usage: go-release-trial --version")
+	fmt.Fprintln(os.Stderr, "usage: go-release-trial --version    (prints its version, and does nothing else)")
 	os.Exit(2)
 }

@@ -21,5 +21,3 @@ func main() {
 	fmt.Fprintln(os.Stderr, "usage: go-release-trial --version    (prints its version, and does nothing else)")
 	os.Exit(2)
 }
-
-var broken int = "not a number"

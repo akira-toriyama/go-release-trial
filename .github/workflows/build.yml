@@ -13,6 +13,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: akira-toriyama/.github/actions/go-release@wo/go-release
+      - uses: akira-toriyama/.github/actions/go-release@main
         with:
           dry-run: true

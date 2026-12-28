@@ -48,7 +48,7 @@ jobs:
       id-token: write # the signature of the attestation
       attestations: write
     steps:
-      - uses: akira-toriyama/.github/actions/go-release@wo/go-release
+      - uses: akira-toriyama/.github/actions/go-release@main
         with:
           tag: ${{ needs.release.outputs.next }}
           dry-run: ${{ github.event.inputs.dry_run == 'true' }}

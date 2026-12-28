@@ -11,7 +11,7 @@ the trial tap
 [`homebrew-go-release-trial`](https://github.com/akira-toriyama/homebrew-go-release-trial).
 The releases are trials, and none is meant to be installed.
 
-The tool takes one flag, `--version`.
+The tool takes one flag, `--version`, and ignores every argument after it.
 
 The draft release follows `main`: each push points it at the pushed commit and
 replaces its files.

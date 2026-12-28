@@ -1,0 +1,28 @@
+name: update-tap-formula
+
+# A caller of the formula form, to see that it works as it did before the cask
+# form was added. Dispatched by hand, because a Go tool has no formula.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to bump (e.g. v1.0.0)."
+        required: true
+      formula-source:
+        description: "packaging/homebrew/go-release-trial.rb copies the formula from the tag. Empty moves url and sha256 only."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  bump:
+    uses: akira-toriyama/.github/.github/workflows/update-tap.yml@wo/update-tap-cask
+    with:
+      formula: go-release-trial
+      tag: ${{ github.event.inputs.tag }}
+      formula-source: ${{ github.event.inputs.formula-source }}
+      tap: akira-toriyama/homebrew-go-release-trial
+    secrets:
+      HOMEBREW_TAP_DEPLOY_KEY: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}

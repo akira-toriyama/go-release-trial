@@ -1,0 +1,27 @@
+name: update-tap
+
+# The caller that the cask form of the hub's update-tap.yml is tried with. It is
+# a Go tool's caller with one line more: `tap` points it at the trial tap, whose
+# deploy key is in the secret. homebrew-tap is never written to from here.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to bump (e.g. v1.4.0). Empty → latest published."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  bump:
+    uses: akira-toriyama/.github/.github/workflows/update-tap.yml@wo/update-tap-cask
+    with:
+      cask: go-release-trial
+      tag: ${{ github.event.inputs.tag || '' }}
+      tap: akira-toriyama/homebrew-go-release-trial
+    secrets:
+      HOMEBREW_TAP_DEPLOY_KEY: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}

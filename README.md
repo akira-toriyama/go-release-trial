@@ -5,8 +5,11 @@ is tried. Its tool prints its own version and does nothing else.
 
 Every push to `main` runs [`release.yml`](.github/workflows/release.yml): glyph
 writes the draft release of the next version, and the action builds the tool,
-attests the files and attaches them to the draft. Nothing here is published
-for a user, and nothing here is installed from.
+attests the files and attaches them to the draft. A published release starts
+[`update-tap.yml`](.github/workflows/update-tap.yml), which writes the cask to
+the trial tap
+[`homebrew-go-release-trial`](https://github.com/akira-toriyama/homebrew-go-release-trial).
+The releases are trials, and none is meant to be installed.
 
 The tool takes one flag, `--version`.
 

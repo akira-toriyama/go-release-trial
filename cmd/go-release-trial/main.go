@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/akira-toriyama/go-release-trial/internal/version"
+	"github.com/akira-toriyama/go-release-trial/v2/internal/version"
 )
 
 func main() {

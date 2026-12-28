@@ -1,0 +1,18 @@
+name: build
+
+# What a pull request gets: a snapshot build of the release, checked, with a
+# token that can only read. Nothing is attested, and no release is touched.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  release-dryrun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: akira-toriyama/.github/actions/go-release@wo/go-release
+        with:
+          dry-run: true

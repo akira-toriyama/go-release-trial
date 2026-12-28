@@ -1,0 +1,54 @@
+name: release
+
+# The caller that actions/go-release is tried with. glyph's reusable writes the
+# draft release of the next version and builds nothing. The job after it
+# builds the tool at that version, attests the files and attaches them to the
+# draft.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview only (compute the version, build and check, write nothing to GitHub)"
+        type: boolean
+        default: false
+
+# One run at a time, and none canceled: a run finishes its draft and its files
+# before the next one moves the draft.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: read # glyph reads the commits of each merged pull request
+
+jobs:
+  release:
+    uses: akira-toriyama/glyph/.github/workflows/release.yml@v8.1.2
+    with:
+      dry-run: ${{ github.event.inputs.dry_run == 'true' }}
+      install-notes: |
+        ## Install
+
+        Take the archive for your system from the assets below: Linux or macOS, amd64 or arm64. To check that a workflow of this repository built it:
+
+        ```sh
+        gh attestation verify <archive> --repo akira-toriyama/go-release-trial
+        ```
+
+  assets:
+    needs: release
+    if: needs.release.outputs.next != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # the files of the draft
+      id-token: write # the signature of the attestation
+      attestations: write
+    steps:
+      - uses: akira-toriyama/.github/actions/go-release@wo/go-release
+        with:
+          tag: ${{ needs.release.outputs.next }}
+          dry-run: ${{ github.event.inputs.dry_run == 'true' }}

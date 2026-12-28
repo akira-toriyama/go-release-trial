@@ -9,3 +9,6 @@ attests the files and attaches them to the draft. Nothing here is published
 for a user, and nothing here is installed from.
 
 The tool takes one flag, `--version`.
+
+The draft release follows `main`: each push points it at the pushed commit and
+replaces its files.

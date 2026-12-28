@@ -15,3 +15,6 @@ The tool takes one flag, `--version`. Anything else prints the usage and exits 2
 
 The draft release follows `main`: each push points it at the pushed commit and
 replaces its files.
+
+`v2.0.1` was published on purpose with files built from the commit before its
+tag's. `update-tap.yml` refused it, so the tap never held it.

@@ -1,0 +1,46 @@
+name: name-guess
+
+# A measurement, on a pull request only and never merged: which project name
+# GoReleaser takes on a runner when the configuration of actions/go-release is
+# given to it without the name that the action states.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  guess:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: akira-toriyama/.github
+          ref: wo/go-release
+          path: .hub
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
+        with:
+          version: v2.20.7
+          install-only: true
+      - name: Run GoReleaser without a stated project name
+        env:
+          CASK_DESCRIPTION: a measurement
+        run: |
+          echo "module: $(go list -m)"
+          echo "origin: $(git remote get-url origin)"
+          rc=0
+          goreleaser release --snapshot --clean --skip=publish,announce \
+            --config .hub/actions/go-release/goreleaser.yaml > guess.log 2>&1 || rc=$?
+          grep -E 'couldn.t find main file|building|archiving|release (failed|succeeded)' guess.log || true
+          echo "goreleaser exit: $rc"
+          if [ -f dist/metadata.json ]; then echo "project_name: $(jq -r .project_name dist/metadata.json)"; fi

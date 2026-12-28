@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   bump:
-    uses: akira-toriyama/.github/.github/workflows/update-tap.yml@wo/update-tap-cask
+    uses: akira-toriyama/.github/.github/workflows/update-tap.yml@main
     with:
       formula: go-release-trial
       tag: ${{ github.event.inputs.tag }}
